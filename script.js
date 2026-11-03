@@ -109,12 +109,12 @@ function applyLanguage(lang) {
   const menuOpen = nav.classList.contains('is-open');
   navToggle.setAttribute('aria-label', menuOpen ? (lang === 'vi' ? 'Đóng trình đơn' : 'Close navigation') : (lang === 'vi' ? 'Mở trình đơn' : 'Open navigation'));
   const brand = document.querySelector('.brand');
-  if (brand) brand.setAttribute('aria-label', lang === 'vi' ? 'Trang chủ Phòng Vật liệu Vô cơ' : 'Inorganic Materials Laboratory home');
+  if (brand) brand.setAttribute('aria-label', lang === 'vi' ? 'Trang chủ Phòng Vật liệu vô cơ' : 'Inorganic Materials Laboratory home');
   const heroArt = document.querySelector('.hero-art');
   if (heroArt) {
     heroArt.src = lang === 'vi' ? 'assets/research-fields.svg?v=3' : 'assets/research-fields-en.svg?v=3';
     document.querySelector('[data-hero-mobile]').srcset = lang === 'vi' ? 'assets/research-fields-mobile.svg?v=3' : 'assets/research-fields-en-mobile.svg?v=3';
-    heroArt.alt = lang === 'vi' ? 'Sơ đồ năm hướng nghiên cứu của Phòng Vật liệu Vô cơ' : 'Five research directions of the Inorganic Materials Laboratory';
+    heroArt.alt = lang === 'vi' ? 'Sơ đồ năm hướng nghiên cứu của Phòng Vật liệu vô cơ' : 'Five research directions of the Inorganic Materials Laboratory';
   }
   const pageTitles = { home: data.nav.home, research: data.nav.research, people: data.nav.people, publications: data.nav.publications, activities: data.nav.activities, contact: data.nav.contact, 'research-detail': data.research.title };
   document.title = `${pageTitles[document.body.dataset.page] || data.common.labName} | ${data.common.labName}`;

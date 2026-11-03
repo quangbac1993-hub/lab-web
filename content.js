@@ -9,13 +9,13 @@ const siteContent = {
       contact: 'Liên hệ'
     },
     common: {
-      labName: 'Phòng Vật liệu Vô cơ',
+      labName: 'Phòng Vật liệu vô cơ',
       labShort: 'IML',
       affiliation: 'Viện Khoa học vật liệu',
       ctaResearch: 'Xem hướng nghiên cứu',
       ctaContact: 'Trao đổi hợp tác',
       contactUs: 'Liên hệ',
-      sourceNote: 'Thông tin giới thiệu về Phòng Vật liệu Vô cơ, Viện Khoa học vật liệu.', backToTop: 'Về đầu trang'
+      sourceNote: 'Thông tin giới thiệu về Phòng Vật liệu vô cơ, Viện Khoa học vật liệu.', backToTop: 'Về đầu trang'
     },
     home: {
       eyebrow: 'Vật liệu vô cơ • Đất hiếm • Xúc tác môi trường',
@@ -101,15 +101,10 @@ const siteContent = {
                 "url": "https://www.researchgate.net/profile/Ngoc-Dao-2"
               }
             ]
-          }
-        ]
-      },
-      {
-        "section": "Cán bộ nghiên cứu",
-        "members": [
+          },
           {
             "name": "TS. Nguyễn Quang Bắc",
-            "role": "Nghiên cứu viên chính",
+            "role": "Phó trưởng phòng · Nghiên cứu viên chính",
             "focus": "Chiết tách đất hiếm, thủy luyện thu hồi kim loại; vật liệu nano hấp phụ, xúc tác và quang xúc tác xử lý ô nhiễm.",
             "email": "bacnq@ims.vast.ac.vn",
             "photo": "../assets/quang-bac-nguyen.jpg",
@@ -127,10 +122,15 @@ const siteContent = {
                 "url": "https://www.researchgate.net/profile/Quang-Bac-Nguyen?ev=hdr_xprf"
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "section": "Cán bộ nghiên cứu",
+        "members": [
           {
             "name": "TS. Phạm Ngọc Chức",
-            "role": "Cán bộ nghiên cứu",
+            "role": "Nghiên cứu viên chính",
             "focus": "Vật liệu xốp và nano cho hấp phụ, xúc tác và quang xúc tác xử lý ô nhiễm nước.",
             "email": "chucpn@ims.vast.ac.vn",
             "photo": "../assets/pham-ngoc-chuc.jpg",
@@ -143,7 +143,7 @@ const siteContent = {
           },
           {
             "name": "TS. Nguyễn Trung Kiên",
-            "role": "Cán bộ nghiên cứu",
+            "role": "Nghiên cứu viên",
             "focus": "Vật liệu nano vô cơ và quang xúc tác xử lý chất ô nhiễm khó phân hủy trong nước.",
             "email": "ntkien@ims.vast.ac.vn",
             "photo": "../assets/nguyen-trung-kien.jpg",
@@ -160,7 +160,7 @@ const siteContent = {
           },
           {
             "name": "ThS. Nguyễn Thị Hà Chi",
-            "role": "Cán bộ nghiên cứu",
+            "role": "Nghiên cứu viên",
             "focus": "Vật liệu vô cơ chức năng cho hấp phụ và quang xúc tác xử lý môi trường.",
             "email": "chinth@ims.vast.ac.vn",
             "photo": "../assets/nguyen-thi-ha-chi.jpg",
@@ -173,7 +173,7 @@ const siteContent = {
           },
           {
             "name": "ThS. Đỗ Nguyễn Huy Tuấn",
-            "role": "Cán bộ nghiên cứu",
+            "role": "Nghiên cứu viên",
             "focus": "",
             "email": "tuanndh@ims.vast.ac.vn",
             "photo": "",
@@ -182,7 +182,7 @@ const siteContent = {
           },
           {
             "name": "ThS. Nguyễn Trần Dũng",
-            "role": "Cán bộ nghiên cứu",
+            "role": "Nghiên cứu viên",
             "focus": "",
             "email": "dungnt@ims.vast.ac.vn",
             "photo": "",
@@ -191,7 +191,7 @@ const siteContent = {
           },
           {
             "name": "ThS. Hà Thị Hằng Thục",
-            "role": "Cán bộ nghiên cứu",
+            "role": "Cán bộ hợp đồng",
             "employment": "Hợp đồng",
             "focus": "",
             "photo": "../assets/ha-thi-hang-thuc.jpg",
@@ -297,8 +297,8 @@ const siteContent = {
           },
           {
             "name": "PGS.TS. Lưu Minh Đại",
-            "role": "Nguyên Trưởng phòng Vật liệu Vô cơ",
-            "focus": "Nguyên Trưởng phòng Vật liệu Vô cơ; tham gia nghiên cứu, đào tạo và xây dựng các hướng chuyên môn của Phòng.",
+            "role": "Nguyên Trưởng phòng Vật liệu vô cơ",
+            "focus": "Nguyên Trưởng phòng Vật liệu vô cơ; tham gia nghiên cứu, đào tạo và xây dựng các hướng chuyên môn của Phòng.",
             "photo": "../assets/luu-minh-dai.jpg",
             "links": []
           }
@@ -464,7 +464,7 @@ const siteContent = {
     "paragraphs": [
         "Hội thảo quy tụ các nhà khoa học, giảng viên, nghiên cứu sinh, học viên và đại diện doanh nghiệp trên cả nước. Chương trình ghi nhận 100 bài báo khoa học toàn văn, 200 báo cáo tóm tắt và 500 nhà khoa học tham gia gửi bài; gồm 4 báo cáo tại phiên toàn thể và 30 báo cáo chuyên sâu thuộc 6 tiểu ban.",
         "Các báo cáo tập trung vào công nghệ phân tích hiện đại, khoa học vật liệu, công nghệ thực phẩm, khoa học sự sống, phát triển dược phẩm, tái chế và bảo vệ môi trường. Những hướng nghiên cứu nổi bật gồm điện di vi lưu trong phân tích dược phẩm, chế biến sâu tài nguyên đất hiếm Việt Nam, nanosilica ứng dụng trong y sinh, cảm biến điện hóa và vật liệu xúc tác xử lý ô nhiễm.",
-        "Một số báo cáo đề cập đến phân tích xanh, hoạt chất sinh học và thu hồi tài nguyên từ pin, ắc quy đã qua sử dụng. Đây là các chủ đề có liên hệ với những hướng nghiên cứu về đất hiếm, vật liệu chức năng, thu hồi kim loại và xử lý môi trường của Phòng Vật liệu Vô cơ.",
+        "Một số báo cáo đề cập đến phân tích xanh, hoạt chất sinh học và thu hồi tài nguyên từ pin, ắc quy đã qua sử dụng. Đây là các chủ đề có liên hệ với những hướng nghiên cứu về đất hiếm, vật liệu chức năng, thu hồi kim loại và xử lý môi trường của Phòng Vật liệu vô cơ.",
         "Hội thảo có 17 doanh nghiệp đồng hành thông qua tài trợ và triển lãm, tạo cơ hội trao đổi về thiết bị phân tích, công nghệ và khả năng ứng dụng kết quả nghiên cứu. Các phiên chuyên đề cũng là dịp để nhà khoa học trẻ trình bày kết quả, nhận phản biện và mở rộng hợp tác giữa trường đại học, viện nghiên cứu và doanh nghiệp.",
         "Nội dung biên soạn theo bài viết IUH đăng ngày 28/10/2026. Nguồn ảnh: Trường Đại học Công nghiệp TP.HCM (IUH); bộ ảnh được dẫn từ bài viết gốc."
     ]
@@ -487,7 +487,7 @@ const siteContent = {
         "source": "https://www.facebook.com/sviuh/posts/1054143523549403/",
         "tag": "Hội thảo khoa học",
         "title": "Hội thảo khoa học quốc gia lần thứ XI về Hóa vô cơ – Đất hiếm – Phân bón – Phân tích",
-        "summary": "Ngày 17/07/2025, Phòng Vật liệu Vô cơ tham gia tổ chức thành công hội thảo tại Trường Đại học Công nghiệp TP.HCM (IUH), kết nối các nhóm nghiên cứu về vật liệu, nông nghiệp và môi trường.",
+        "summary": "Ngày 17/07/2025, Phòng Vật liệu vô cơ tham gia tổ chức thành công hội thảo tại Trường Đại học Công nghiệp TP.HCM (IUH), kết nối các nhóm nghiên cứu về vật liệu, nông nghiệp và môi trường.",
         "paragraphs": [
             "Hội thảo quy tụ các nhà khoa học, giảng viên và chuyên gia đến từ nhiều viện nghiên cứu, trường đại học trong cả nước. Sự kiện là dịp trao đổi kết quả nghiên cứu, thảo luận các hướng ứng dụng và tăng cường kết nối chuyên môn trong lĩnh vực hóa vô cơ, đất hiếm, phân bón và phân tích.",
             "Tham dự hội thảo có GS.TS. Đặng Vũ Minh, Chủ tịch danh dự Liên hiệp các Hội Khoa học và Kỹ thuật Việt Nam; PGS.TS. Lưu Minh Đại, Trưởng Ban tổ chức; PGS.TS. Đàm Sao Mai, Phó Hiệu trưởng IUH; cùng đại diện các trường đại học, học viện, giảng viên, học viên và sinh viên. Các chức danh nêu trong bài được ghi nhận tại thời điểm diễn ra sự kiện.",
@@ -548,7 +548,7 @@ const siteContent = {
     ],
     peopleList: [
       {
-        "section": "Head of the laboratory",
+        "section": "Laboratory Leadership",
         "members": [
           {
             "name": "Assoc. Prof. Dr. Dao Ngoc Nhiem",
@@ -566,15 +566,10 @@ const siteContent = {
                 "url": "https://www.researchgate.net/profile/Ngoc-Dao-2"
               }
             ]
-          }
-        ]
-      },
-      {
-        "section": "Researchers",
-        "members": [
+          },
           {
             "name": "Dr. Quang-Bac Nguyen",
-            "role": "Senior Researcher",
+            "role": "Deputy Head of Laboratory · Senior Researcher",
             "focus": "Rare-earth extraction and metal recovery; nanomaterials for adsorption, catalysis and photocatalytic pollution treatment.",
             "email": "bacnq@ims.vast.ac.vn",
             "photo": "../assets/quang-bac-nguyen.jpg",
@@ -592,10 +587,15 @@ const siteContent = {
                 "url": "https://www.researchgate.net/profile/Quang-Bac-Nguyen?ev=hdr_xprf"
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "section": "Researchers",
+        "members": [
           {
             "name": "Dr. Pham Ngoc Chuc",
-            "role": "Research staff",
+            "role": "Senior Researcher",
             "focus": "Porous and nanoscale materials for adsorption, catalysis and photocatalytic water treatment.",
             "email": "chucpn@ims.vast.ac.vn",
             "photo": "../assets/pham-ngoc-chuc.jpg",
@@ -608,7 +608,7 @@ const siteContent = {
           },
           {
             "name": "Dr. Nguyen Trung Kien",
-            "role": "Research staff",
+            "role": "Researcher",
             "focus": "Inorganic nanomaterials and photocatalysis for removing persistent water pollutants.",
             "email": "ntkien@ims.vast.ac.vn",
             "photo": "../assets/nguyen-trung-kien.jpg",
@@ -625,7 +625,7 @@ const siteContent = {
           },
           {
             "name": "MSc. Nguyen Thi Ha Chi",
-            "role": "Research staff",
+            "role": "Researcher",
             "focus": "Functional inorganic materials for adsorption and photocatalytic environmental remediation.",
             "email": "chinth@ims.vast.ac.vn",
             "photo": "../assets/nguyen-thi-ha-chi.jpg",
@@ -638,7 +638,7 @@ const siteContent = {
           },
           {
             "name": "MSc. Do Nguyen Huy Tuan",
-            "role": "Research staff",
+            "role": "Researcher",
             "focus": "",
             "email": "tuanndh@ims.vast.ac.vn",
             "photo": "",
@@ -647,7 +647,7 @@ const siteContent = {
           },
           {
             "name": "MSc. Nguyen Tran Dung",
-            "role": "Research staff",
+            "role": "Researcher",
             "focus": "",
             "email": "dungnt@ims.vast.ac.vn",
             "photo": "",
@@ -656,7 +656,7 @@ const siteContent = {
           },
           {
             "name": "MSc. Ha Thi Hang Thuc",
-            "role": "Research staff",
+            "role": "Contract staff",
             "employment": "Contract staff",
             "focus": "",
             "photo": "../assets/ha-thi-hang-thuc.jpg",

@@ -8,7 +8,7 @@ const getSavedLang = () => localStorage.getItem('iml-language') || 'vi';
 
 const readPath = (obj, path) => path.split('.').reduce((value, key) => value?.[key], obj);
 
-const CHEMICAL_FORMULAS = /\b(?:MnFe2O4|Fe3O4|Fe2O3|La2O3|CeO2|BiVO4|BiTaO4|BiFeO3|TiO2|SiO2|Al2O3|C3N4|CO2|H2O)\b/g;
+const CHEMICAL_FORMULAS = /\b(?:MnFe2O4|Fe3O4|Fe2O3|La2O3|CeO2|BiVO4|BiTaO4|BiFeO3|Ag3VO4|TiO2|SiO2|Al2O3|C3N4|CO2|H2O)\b/g;
 const CHEMICAL_IONS = /\b(Fe|Ce|La|Mn|Cu|Zn|Pb|Cd|As)(\d+)([+-])(?!\w)/g;
 const formatScientificText = (text = '') => String(text)
   .replace(CHEMICAL_FORMULAS, (formula) => formula.replace(/(\d+)/g, '<sub>$1</sub>'))

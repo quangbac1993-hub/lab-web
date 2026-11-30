@@ -14,7 +14,7 @@ assert.ok(vi.includes('La2O3 nanoparticles for arsenite and phosphate removal.')
 const englishDetails = JSON.stringify(siteContent.en.researchDetails);
 assert.ok(!/[ăâđêôơưĂÂĐÊÔƠƯáàảãạéèẻẽẹíìỉĩịóòỏõọúùủũụýỳỷỹỵ]/i.test(englishDetails), 'Vietnamese text remains in English research details');
 
-for (const formula of ['MnFe2O4', 'Fe2O3', 'La2O3', 'CeO2', 'BiVO4', 'BiTaO4', 'BiFeO3', 'C3N4', 'CO2']) {
+for (const formula of ['MnFe2O4', 'Fe2O3', 'La2O3', 'CeO2', 'BiVO4', 'BiTaO4', 'BiFeO3', 'Ag3VO4', 'C3N4', 'CO2']) {
   assert.ok(script.includes(formula), `Scientific formatter misses: ${formula}`);
 }
 assert.ok(script.includes("'<sub>$1</sub>'"), 'Subscript formatter is missing');

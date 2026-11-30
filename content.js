@@ -233,7 +233,7 @@ const siteContent = {
             "role": "Cộng tác viên",
             "focus": "Enzyme vi sinh, hợp chất hoạt tính sinh học và công nghệ sinh học ứng dụng trong môi trường, nông nghiệp.",
             "email": "luuthivietha@iuh.edu.vn",
-            "photo": "",
+            "photo": "../assets/luu-thi-viet-ha.jpg",
             "links": [
               {
                 "label": "ResearchGate",
@@ -265,6 +265,21 @@ const siteContent = {
             "photo": "../assets/pham-ngo-nghia.jpg",
             "links": [],
             "affiliation": "Đại học Witten/Herdecke, Đức"
+          },
+          {
+            "name": "NCS. Lê Hà Giang",
+            "role": "Cộng tác viên",
+            "focus": "Đề tài luận án: Nghiên cứu tổng hợp vật liệu nano compozit chứa Ag, Ag3VO4, Ce-UiO-66 kết hợp với graphen oxit để phân hủy DDT và RR195.",
+            "photo": "../assets/le-ha-giang.jpg",
+            "links": [],
+            "affiliation": "Viện Hóa học"
+          },
+          {
+            "name": "NCS. Nguyễn Văn Vinh",
+            "role": "Cộng tác viên",
+            "focus": "Đề tài luận án: Nghiên cứu tổng hợp vật liệu tổ hợp cấu trúc Nano ZnO/Fe2O3 và ZnO/g-C3N4, đánh giá khả năng và cơ chế phân hủy các hợp chất kháng sinh trong môi trường nước.",
+            "photo": "../assets/nguyen-van-vinh.jpg",
+            "links": []
           }
         ]
       },
@@ -698,7 +713,7 @@ const siteContent = {
             "role": "Collaborator",
             "focus": "Microbial enzymes, bioactive compounds and biotechnology for environmental and agricultural applications.",
             "email": "luuthivietha@iuh.edu.vn",
-            "photo": "",
+            "photo": "../assets/luu-thi-viet-ha.jpg",
             "links": [
               {
                 "label": "ResearchGate",
@@ -730,6 +745,21 @@ const siteContent = {
             "photo": "../assets/pham-ngo-nghia.jpg",
             "links": [],
             "affiliation": "Witten/Herdecke University, Germany"
+          },
+          {
+            "name": "PhD Candidate Le Ha Giang",
+            "role": "Collaborator",
+            "focus": "Dissertation topic: Synthesis of Ag, Ag3VO4, Ce-UiO-66 nanocomposites combined with graphene oxide for the degradation of DDT and RR195.",
+            "photo": "../assets/le-ha-giang.jpg",
+            "links": [],
+            "affiliation": "Institute of Chemistry"
+          },
+          {
+            "name": "PhD Candidate Nguyen Van Vinh",
+            "role": "Collaborator",
+            "focus": "Dissertation topic: Synthesis of nanostructured ZnO/Fe2O3 and ZnO/g-C3N4 composites, and evaluation of their capability and mechanism for degrading antibiotics in water.",
+            "photo": "../assets/nguyen-van-vinh.jpg",
+            "links": []
           }
         ]
       },

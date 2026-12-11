@@ -48,6 +48,11 @@ function renderList(container, key, lang) {
     container.className = 'people-sections';
     const renderPerson = (item) => {
       const person = Array.isArray(item) ? { name: item[0], role: item[1], focus: item[2] } : item;
+      if (person.defense) {
+        const d = person.defense, vi = lang === 'vi';
+        const date = new Intl.DateTimeFormat(vi ? 'vi-VN' : 'en-GB', {day:'2-digit', month:vi ? '2-digit' : 'long', year:'numeric', timeZone:'UTC'}).format(new Date(d.date + 'T00:00:00Z'));
+        return `<article class="graduate-card"><figure class="archive-photo"><a href="${person.photo}" target="_blank" rel="noopener noreferrer"><img src="${person.photo}" width="1280" height="960" alt="${d.alt}"></a><figcaption>${vi ? 'Lễ bảo vệ luận án tiến sĩ' : 'Doctoral defense'} · <time datetime="${d.date}">${date}</time></figcaption></figure><div class="graduate-text"><p class="eyebrow">${vi ? 'Hồ sơ đào tạo tiến sĩ' : 'Doctoral research'}</p><h3>${person.name}</h3><dl><dt>${vi ? 'Chuyên ngành' : 'Field'}</dt><dd>${person.role} (${d.code})</dd><dt>${vi ? 'Cơ sở đào tạo' : 'Institution'}</dt><dd>${d.school}</dd><dt>${vi ? 'Người hướng dẫn' : 'Supervisors'}</dt><dd>${d.supervisors}</dd><dt>${vi ? 'Nội dung nghiên cứu' : 'Research topic'}</dt><dd>${formatScientificText(person.focus)}</dd></dl></div></article>`;
+      }
       const initials = person.name.trim().split(/\s+/).slice(-2).map((part) => part[0]).join('');
       const links = (person.links || []).map((link) => `<a href="${link.url}" target="_blank" rel="noreferrer">${link.label}</a>`).join('');
       const avatar = person.photo ? `<img class="avatar-photo" src="${person.photo}" alt="${person.name}" />` : `<div class="avatar">${initials}</div>`;
@@ -55,7 +60,7 @@ function renderList(container, key, lang) {
     };
     container.innerHTML = items.map((group) => {
       if (!group.members) return renderPerson(group);
-      return `<section class="people-section reveal"><div class="people-section-heading"><span>${group.section}</span></div><div class="people-grid page-grid">${group.members.map(renderPerson).join('')}</div></section>`;
+      return `<section class="people-section reveal"${group.id ? ` id="${group.id}"` : ''}><h2 class="people-section-heading"><span>${group.section}</span></h2><div class="people-grid page-grid">${group.members.map(renderPerson).join('')}</div></section>`;
     }).join('');
   }
 
@@ -77,7 +82,7 @@ function renderList(container, key, lang) {
     });
     flushGroup();
     container.innerHTML = sortedItems.map((item) => {
-      if (item.type === 'section') return `<div class="publication-section-title reveal">${item.title}</div>`;
+      if (item.type === 'section') return `<h2 id="${item.id}" class="publication-section-title reveal">${item.title}</h2>`;
       const formattedTitle = formatScientificText(item.title);
       const title = item.url ? `<a href="${item.url}" target="_blank" rel="noreferrer">${formattedTitle}</a>` : formattedTitle;
       return `<article class="reveal ${item.type === 'patent' ? 'patent-item' : ''}"><span>${item.year}</span><h3>${title}</h3><p>${formatScientificText(item.meta)}</p></article>`;
@@ -121,6 +126,7 @@ function applyLanguage(lang) {
   document.querySelectorAll('[data-i18n]').forEach((element) => {
     element.innerHTML = formatScientificText(readPath(data, element.dataset.i18n) || '');
   });
+  document.querySelectorAll('[data-i18n-alt]').forEach(img => { img.alt = readPath(data, img.dataset.i18nAlt); });
   document.querySelectorAll('[data-render]').forEach((container) => renderList(container, container.dataset.render, lang));
   revealElements();
 }

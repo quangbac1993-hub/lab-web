@@ -75,3 +75,26 @@ body[data-page="home"] .hero-art{display:block;position:static;width:100%;height
 
 .activity-gallery { align-items: start; }
 .activity-gallery a:focus-visible { outline: 3px solid var(--mineral); outline-offset: 4px; border-radius: 8px; }
+
+/* Archive features: keep documentary photographs uncropped, with captions in flow. */
+.archive-photo{margin:0;min-width:0}.archive-photo img{display:block;width:100%;height:auto;border-radius:16px}
+.archive-photo figcaption{margin:.65rem 0 0;color:var(--muted);font-size:.89rem;line-height:1.55}
+.archive-photo small{display:block;font-size:.82rem}.intro-rail .section-label,.capabilities .section-label{margin:0 0 1rem}
+.intro-rail .archive-photo,.intro-rail .archive-link{max-width:28rem}.archive-link,.section-shortcut{color:var(--mineral);font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+.archive-link{display:inline-block;margin-top:.75rem}.section-shortcuts{display:flex;gap:.6rem;flex-wrap:wrap}
+.section-shortcut{display:inline-block;padding:.4rem .85rem;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.evidence-note{align-self:start;padding:clamp(18px,3vw,32px);border:1px solid var(--line);border-inline-start:4px solid var(--mineral);border-radius:18px;background:var(--panel)}
+.evidence-note h2,.evidence-note h3{margin:.5rem 0;font-size:clamp(1.3rem,2.2vw,1.85rem);line-height:1.25}.evidence-note p{margin:.45rem 0;line-height:1.55}
+.patent-note{border-inline-start-color:var(--oxide)}.oxide-pair{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}.oxide-pair span{padding:.42rem .65rem;background:#e0eee8;border-radius:8px;font-weight:700;color:#164e4a}
+.paired-hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,.75fr);gap:clamp(22px,4vw,60px);align-items:center}
+.page-hero.paired-hero h1{font-size:clamp(2rem,4.2vw,4.25rem);text-wrap:balance}.paired-hero .archive-photo{max-width:34rem}
+body[data-page="home"] .intro,body[data-page="home"] .capabilities{align-items:start;padding-block:clamp(34px,5vw,76px)}
+[data-render="researchItems"]{display:flex;flex-wrap:wrap;align-items:stretch;gap:18px}
+[data-render="researchItems"]>.research-card{flex:1 1 28%;min-width:0;min-height:0;transform:none}.research-card .card-index{margin-bottom:1rem}
+.people-sections,.publication-list,.activity-years,body[data-page="research"] [data-render="researchItems"]{padding:clamp(26px,4vw,60px) clamp(16px,4vw,64px)}
+.people-section-heading{font-size:.88rem;line-height:1.35;margin:0}.people-section:first-child .people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#alumni,#papers,#patents,.activity-story[id]{scroll-margin-top:6rem}#alumni .people-grid{grid-template-columns:minmax(0,1fr)}
+.graduate-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;padding:clamp(15px,2.6vw,34px);border:1px solid var(--line);border-radius:24px;background:var(--panel)}
+.graduate-text{min-width:0}.graduate-card h3{font-size:clamp(1.55rem,3vw,2.45rem);margin:.5rem 0 1rem;line-height:1.18}.graduate-text dl{margin:0}.graduate-text dt{margin-top:.65rem;font-weight:700;color:var(--mineral);font-size:.9rem}.graduate-text dd{margin:.15rem 0;line-height:1.5}
+@media(max-width:780px){.paired-hero,.graduate-card{grid-template-columns:1fr}.paired-hero .archive-photo,.intro-rail .archive-photo{max-width:32rem}.people-section:first-child .people-grid{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}[data-render="researchItems"]>.research-card{flex-basis:42%}}
+@media(max-width:560px){[data-render="researchItems"]>.research-card{flex-basis:100%}.people-section .people-grid{grid-template-columns:minmax(0,1fr)}.people-section-heading{gap:8px}.page-hero{padding-block:36px 28px}.graduate-text{grid-row:1}}

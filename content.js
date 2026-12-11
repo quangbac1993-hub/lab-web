@@ -29,6 +29,15 @@ const siteContent = {
       collaborationTitle: 'Hợp tác nghiên cứu và đào tạo.',
       collaborationText: 'Các hình thức hợp tác gồm thực hiện đề tài chung, đồng hướng dẫn học viên và sinh viên, thử nghiệm vật liệu, phân tích mẫu và tư vấn quy trình công nghệ.'
     },
+    features: {
+      conferenceAlt: 'Đại biểu chụp ảnh tập thể trong hội trường của hội thảo kỹ thuật phân tích tại IUH.',
+      conferenceCaption: 'Hội thảo Kỹ thuật phân tích Hóa, Lý và Sinh học lần VI · TP.HCM, 23–25/10/2026.',
+      conferenceCredit: 'Ảnh: Trường Đại học Công nghiệp TP.HCM (IUH).', conferenceLink: 'Xem bài và bộ ảnh hội thảo',
+      patentLabel: 'Kết quả nghiên cứu', patentTitle: 'Chế biến khoáng vật xenotime', patentRef: 'Bằng độc quyền sáng chế Việt Nam số 44433 · 2025', patentLink: 'Xem hướng nghiên cứu đất hiếm',
+      thesisLabel: 'Một nghiên cứu về xử lý môi trường', thesisTitle: 'Biến tính quặng laterit', thesisText: 'Luận án của Đào Hồng Đức khảo sát hai oxit đất hiếm để xử lý asen và photphat.', thesisLink: 'Xem hồ sơ và ảnh bảo vệ',
+      archiveAlt: 'Ảnh tập thể trước phông hội nghị hóa vô cơ tại Nha Trang.', archiveCaption: 'Hội nghị Hóa vô cơ – Đất hiếm – Phân tích lần X · Nha Trang, 11–12/07/2024.', archiveLink: 'Xem hoạt động tại Nha Trang',
+      alumniLink: 'Đến mục Người học đã tốt nghiệp', papers: 'Bài báo', patents: 'Sở hữu trí tuệ'
+    },
     research: {
       title: 'Hướng nghiên cứu',
       lead: 'Nghiên cứu mối quan hệ giữa phương pháp tổng hợp, cấu trúc, tính chất và khả năng ứng dụng của vật liệu.',
@@ -37,12 +46,12 @@ const siteContent = {
     people: {
       title: 'Nhân sự',
       lead: 'Nhân sự của Phòng thực hiện nghiên cứu thực nghiệm về hóa học vô cơ, công nghệ vật liệu và môi trường.',
-      intro: 'Nhóm gồm lãnh đạo phòng, cán bộ nghiên cứu, cộng tác viên, học viên và sinh viên tham gia các đề tài của Phòng.'
+      intro: 'Gặp gỡ đội ngũ nghiên cứu, cộng tác viên và người học của Phòng. Mục Người học đã tốt nghiệp giới thiệu các luận án và người hướng dẫn.'
     },
     publications: {
       title: 'Công bố khoa học',
       lead: 'Danh mục bài báo khoa học và bằng độc quyền sáng chế tiêu biểu của nhóm nghiên cứu.',
-      intro: 'Các công bố được sắp xếp theo năm; tiêu đề bài báo và thông tin thư mục được giữ theo bản công bố.'
+      intro: 'Tra cứu bài báo theo năm hoặc chuyển đến các kết quả sở hữu trí tuệ của Phòng.'
     },
     activities: {
       title: 'Hoạt động',
@@ -57,7 +66,7 @@ const siteContent = {
       address: '406B2, 18 Hoàng Quốc Việt, Nghĩa Đô, Hà Nội',
       mapsUrl: 'https://maps.app.goo.gl/9ETvBbCDyM5J5xkx8',
       mapsLabel: 'Mở bằng Google Maps',
-      head: { name: 'PGS.TS. Đào Ngọc Nhiệm', title: 'Trưởng phòng', office: 'Phòng 406, nhà B2', phone: '0915417696', email: 'nhiemdn@ims.vast.ac.vn', links: [ { label: 'ORCID', url: 'https://orcid.org/0000-0002-7769-3701' }, { label: 'ResearchGate', url: 'https://www.researchgate.net/profile/Ngoc-Dao-2' } ] },
+      head: { name: 'PGS.TS. Đào Ngọc Nhiệm', title: 'Trưởng phòng · Nghiên cứu viên cao cấp', office: 'Phòng 406, nhà B2', phone: '0915417696', email: 'nhiemdn@ims.vast.ac.vn', links: [ { label: 'ORCID', url: 'https://orcid.org/0000-0002-7769-3701' }, { label: 'ResearchGate', url: 'https://www.researchgate.net/profile/Ngoc-Dao-2' } ] },
       hours: 'Thứ Hai - Thứ Sáu, 08:00 - 17:00'
     },
     researchItems: [
@@ -87,7 +96,7 @@ const siteContent = {
         "members": [
           {
             "name": "PGS.TS. Đào Ngọc Nhiệm",
-            "role": "Trưởng phòng",
+            "role": "Trưởng phòng · Nghiên cứu viên cao cấp",
             "focus": "Chiết tách, tinh chế đất hiếm và thu hồi kim loại bằng thủy luyện; vật liệu nano oxit cho hấp phụ, xúc tác và quang xúc tác môi trường.",
             "email": "nhiemdn@ims.vast.ac.vn",
             "photo": "../assets/dao-ngoc-nhiem.jpg",
@@ -176,16 +185,16 @@ const siteContent = {
             "role": "Nghiên cứu viên",
             "focus": "",
             "email": "tuanndh@ims.vast.ac.vn",
-            "photo": "",
+            "photo": "../assets/do-nguyen-huy-tuan.jpg",
             "links": [],
             "employment": "Biên chế"
           },
           {
-            "name": "ThS. Nguyễn Trần Dũng",
+            "name": "NCS. Nguyễn Trần Dũng",
             "role": "Nghiên cứu viên",
             "focus": "",
             "email": "dungnt@ims.vast.ac.vn",
-            "photo": "",
+            "photo": "../assets/nguyen-tran-dung.jpg",
             "links": [],
             "employment": "Biên chế"
           },
@@ -287,6 +296,21 @@ const siteContent = {
         "section": "Học viên và sinh viên",
         "members": [
           {
+            "name": "Nguyễn Trần Dinh",
+            "role": "Nghiên cứu sinh",
+            "photo": "../assets/nguyen-tran-dinh.jpg"
+          },
+          {
+            "name": "Lê Minh Anh",
+            "role": "Học viên thạc sĩ",
+            "photo": "../assets/le-minh-anh.jpg"
+          },
+          {
+            "name": "Đinh Thị Thu Hoài",
+            "role": "Học viên thạc sĩ",
+            "photo": "../assets/dinh-thi-thu-hoai.jpg"
+          },
+          {
             "name": "Học viên và sinh viên",
             "role": "Học viên, sinh viên",
             "focus": "Tham gia nghiên cứu đất hiếm, thủy luyện, vật liệu nano môi trường và xử lý chất thải.",
@@ -294,6 +318,15 @@ const siteContent = {
             "links": []
           }
         ]
+      },
+      {
+        "id": "alumni", "section": "Người học đã tốt nghiệp",
+        "members": [{
+          "name": "TS. Đào Hồng Đức", "role": "Kỹ thuật môi trường",
+          "photo": "../assets/dao-hong-duc-bao-ve-2020.jpg",
+          "focus": "Nghiên cứu biến tính quặng laterit bằng La2O3 và CeO2 để xử lý asen và photphat.",
+          "defense": {"date": "2020-05-28", "school": "Học viện Khoa học và Công nghệ", "code": "9 52 03 20", "supervisors": "PGS.TS. Đỗ Quang Trung và PGS.TS. Đào Ngọc Nhiệm", "alt": "Đào Hồng Đức trình bày trước bảng thông tin buổi bảo vệ luận án tiến sĩ tại Học viện Khoa học và Công nghệ."}
+        }]
       },
       {
         "section": "Cựu thành viên",
@@ -322,7 +355,7 @@ const siteContent = {
     ],
     publicationList: [
   {
-    "type": "section",
+    "type": "section", "id": "papers",
     "title": "Bài báo tiêu biểu"
   },
   {
@@ -422,8 +455,8 @@ const siteContent = {
     "meta": "New Journal of Chemistry. Q1, Impact Factor = 3.9."
   },
   {
-    "type": "section",
-    "title": "Bằng sáng chế tiêu biểu"
+    "type": "section", "id": "patents",
+    "title": "Sở hữu trí tuệ"
   },
   {
     "type": "patent",
@@ -535,11 +568,20 @@ const siteContent = {
     nav: { home: 'Home', research: 'Research', people: 'People', publications: 'Publications', activities: 'Activities', contact: 'Contact' },
     common: { labName: 'Inorganic Materials Laboratory', labShort: 'IML', affiliation: 'Institute of Materials Science', ctaResearch: 'Explore research', ctaContact: 'Start collaboration', contactUs: 'Contact us', sourceNote: 'Base content references public information from the Inorganic Materials Laboratory, Institute of Materials Science.', backToTop: 'Back to top' },
     home: { eyebrow: 'Inorganic materials • Rare earths • Environmental catalysis', title: 'Functional inorganic materials for energy, environment, and intelligent devices.', lead: 'We focus on rare-earth extraction and purification, hydrometallurgical recovery of valuable metals, nanomaterials for environmental treatment, industrial waste treatment technologies, and chemical pollution assessment.', aboutTitle: 'Connecting precise synthesis with application-level performance.', aboutText: 'Based on the research orientation of the Inorganic Materials Laboratory, Institute of Materials Science, the lab develops chemical and materials technologies for rare-earth purification, recovery of rare and valuable metals, nanomaterials for water/air treatment, industrial waste treatment, and environmental pollution assessment.', programsTitle: 'Core research directions', capabilitiesTitle: 'Research and collaboration capabilities', outputsTitle: 'Selected outputs and activities', aboutLabel: 'About', researchLabel: 'Research', capabilitiesLabel: 'Capabilities', collaborationLabel: 'Collaboration', metricLabel: 'research directions', stripRareEarth: 'Rare-earth extraction', stripHydrometallurgy: 'Hydrometallurgy', stripNanomaterials: 'Environmental nanomaterials', stripWaste: 'Industrial waste treatment', stripPollution: 'Pollution assessment', collaborationTitle: 'Bring us a materials challenge.', collaborationText: 'We welcome joint research, student supervision, sponsored projects, materials testing, and technology-oriented consultation.' },
+    features: {
+      conferenceAlt: 'Delegates posing in the auditorium at the analytical techniques conference at IUH.',
+      conferenceCaption: '6th National Conference on Chemical, Physical and Biological Analytical Techniques · Ho Chi Minh City, 23–25 October 2026.',
+      conferenceCredit: 'Photo: Industrial University of Ho Chi Minh City (IUH).', conferenceLink: 'Read the report and view the gallery',
+      patentLabel: 'Research output', patentTitle: 'Processing xenotime', patentRef: 'Vietnamese patent No. 44433 · 2025', patentLink: 'Explore rare-earth research',
+      thesisLabel: 'Environmental research in practice', thesisTitle: 'Modifying laterite ore', thesisText: 'Dao Hong Duc’s doctoral research examined two rare-earth oxides for arsenic and phosphate removal.', thesisLink: 'View the alumni profile and defense photo',
+      archiveAlt: 'Group photo in front of the inorganic chemistry conference backdrop in Nha Trang.', archiveCaption: '10th National Conference on Inorganic Chemistry, Rare Earths and Analysis · Nha Trang, 11–12 July 2024.', archiveLink: 'Read the Nha Trang conference report',
+      alumniLink: 'Go to alumni', papers: 'Journal articles', patents: 'Intellectual property'
+    },
     research: { title: 'Research', lead: 'From materials synthesis to structure, properties, and applications.', intro: 'Our programs focus on rare-earth elements, hydrometallurgical recovery of valuable metals, nanomaterials for environmental treatment, industrial waste treatment, and chemical pollution assessment.' },
-    people: { title: 'People', lead: 'An open research group built around careful experimentation and interdisciplinary collaboration.', intro: 'Replace these placeholder cards with the principal investigator, researchers, PhD students, graduate students, and active project members.' },
-    publications: { title: 'Publications', lead: 'Journal papers, conferences, projects, and intellectual property can be updated regularly.', intro: 'The entries below are placeholders ready to be replaced with real publications.' },
+    people: { title: 'People', lead: 'The people behind the lab’s work in inorganic chemistry, materials and the environment.', intro: 'Meet our researchers, collaborators and students. The alumni section records doctoral research and the people who supervised it.' },
+    publications: { title: 'Publications', lead: 'Selected journal articles and patents from the laboratory.', intro: 'Browse journal articles by year or go directly to the laboratory’s patents.' },
     activities: { title: 'Activities', lead: 'News, seminars, collaborations, training, and academic activities of the lab.', intro: 'Activities are organized by year, with the most recent first.' },
-    contact: { title: 'Contact', lead: 'Connect with us for research, training, and inorganic materials technology transfer.', intro: 'Send your project information, analysis request, or collaboration idea so the lab can respond with a suitable direction.', email: 'nhiemdn@ims.vast.ac.vn', address: '406B2, 18 Hoang Quoc Viet, Nghia Do, Ha Noi, Vietnam', mapsUrl: 'https://maps.app.goo.gl/9ETvBbCDyM5J5xkx8', mapsLabel: 'Open in Google Maps', head: { name: 'Assoc. Prof. Dr. Dao Ngoc Nhiem', title: 'Head of Laboratory', office: 'Room 406, Building B2', phone: '0915417696', email: 'nhiemdn@ims.vast.ac.vn', links: [ { label: 'ORCID', url: 'https://orcid.org/0000-0002-7769-3701' }, { label: 'ResearchGate', url: 'https://www.researchgate.net/profile/Ngoc-Dao-2' } ] }, hours: 'Monday - Friday, 08:00 - 17:00' },
+    contact: { title: 'Contact', lead: 'Connect with us for research, training, and inorganic materials technology transfer.', intro: 'Send your project information, analysis request, or collaboration idea so the lab can respond with a suitable direction.', email: 'nhiemdn@ims.vast.ac.vn', address: '406B2, 18 Hoang Quoc Viet, Nghia Do, Ha Noi, Vietnam', mapsUrl: 'https://maps.app.goo.gl/9ETvBbCDyM5J5xkx8', mapsLabel: 'Open in Google Maps', head: { name: 'Assoc. Prof. Dr. Dao Ngoc Nhiem', title: 'Head of Laboratory · Senior Researcher (Grade I)', office: 'Room 406, Building B2', phone: '0915417696', email: 'nhiemdn@ims.vast.ac.vn', links: [ { label: 'ORCID', url: 'https://orcid.org/0000-0002-7769-3701' }, { label: 'ResearchGate', url: 'https://www.researchgate.net/profile/Ngoc-Dao-2' } ] }, hours: 'Monday - Friday, 08:00 - 17:00' },
     researchItems: [
       { slug: 'rare-earths', title: 'Rare-earth extraction, separation, and applications', text: 'From xenotime/monazite minerals to rare-earth compounds, micronutrient fertilizers, adsorbents, and Ce/La-based catalysts.', url: 'research-detail.html?topic=rare-earths' },
       { slug: 'hydrometallurgy', title: 'Hydrometallurgy and recovery of valuable metals', text: 'Developing ore-processing routes, antimony recovery, and separation of valuable metal streams from primary and secondary resources.', url: 'research-detail.html?topic=hydrometallurgy' },
@@ -567,7 +609,7 @@ const siteContent = {
         "members": [
           {
             "name": "Assoc. Prof. Dr. Dao Ngoc Nhiem",
-            "role": "Head of Laboratory",
+            "role": "Head of Laboratory · Senior Researcher (Grade I)",
             "focus": "Rare-earth separation and purification; hydrometallurgical metal recovery; oxide nanomaterials for adsorption and environmental catalysis.",
             "email": "nhiemdn@ims.vast.ac.vn",
             "photo": "../assets/dao-ngoc-nhiem.jpg",
@@ -656,16 +698,16 @@ const siteContent = {
             "role": "Researcher",
             "focus": "",
             "email": "tuanndh@ims.vast.ac.vn",
-            "photo": "",
+            "photo": "../assets/do-nguyen-huy-tuan.jpg",
             "links": [],
             "employment": "Permanent staff"
           },
           {
-            "name": "MSc. Nguyen Tran Dung",
+            "name": "PhD Candidate Nguyen Tran Dung",
             "role": "Researcher",
             "focus": "",
             "email": "dungnt@ims.vast.ac.vn",
-            "photo": "",
+            "photo": "../assets/nguyen-tran-dung.jpg",
             "links": [],
             "employment": "Permanent staff"
           },
@@ -767,6 +809,21 @@ const siteContent = {
         "section": "Students",
         "members": [
           {
+            "name": "Nguyen Tran Dinh",
+            "role": "PhD Candidate",
+            "photo": "../assets/nguyen-tran-dinh.jpg"
+          },
+          {
+            "name": "Le Minh Anh",
+            "role": "Master’s student",
+            "photo": "../assets/le-minh-anh.jpg"
+          },
+          {
+            "name": "Dinh Thi Thu Hoai",
+            "role": "Master’s student",
+            "photo": "../assets/dinh-thi-thu-hoai.jpg"
+          },
+          {
             "name": "Graduate Students",
             "role": "Students",
             "focus": "Research projects in rare earths, hydrometallurgy, environmental nanomaterials and waste treatment.",
@@ -774,6 +831,15 @@ const siteContent = {
             "links": []
           }
         ]
+      },
+      {
+        "id": "alumni", "section": "Alumni",
+        "members": [{
+          "name": "Dr. Dao Hong Duc", "role": "Environmental Engineering",
+          "photo": "../assets/dao-hong-duc-bao-ve-2020.jpg",
+          "focus": "Modification of laterite ore with La2O3 and CeO2 for arsenic and phosphate removal.",
+          "defense": {"date": "2020-05-28", "school": "Graduate University of Science and Technology", "code": "9 52 03 20", "supervisors": "Assoc. Prof. Dr. Do Quang Trung and Assoc. Prof. Dr. Dao Ngoc Nhiem", "alt": "Dao Hong Duc presenting at his doctoral defense at the Graduate University of Science and Technology."}
+        }]
       },
       {
         "section": "Former Members",
@@ -802,7 +868,7 @@ const siteContent = {
     ],
     publicationList: [
   {
-    "type": "section",
+    "type": "section", "id": "papers",
     "title": "Selected Papers"
   },
   {
@@ -902,8 +968,8 @@ const siteContent = {
     "meta": "New Journal of Chemistry. Q1, Impact Factor = 3.9."
   },
   {
-    "type": "section",
-    "title": "Selected Patents"
+    "type": "section", "id": "patents",
+    "title": "Intellectual Property"
   },
   {
     "type": "patent",

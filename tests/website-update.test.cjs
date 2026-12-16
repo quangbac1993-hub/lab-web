@@ -66,7 +66,9 @@ for(const lang of ['vi','en']){
  for(const p of people){if(p.photo)assert.ok(fs.existsSync('pages/'+p.photo),p.photo);}
 }
 for(const name of ['research-fields','research-fields-en','research-fields-mobile','research-fields-en-mobile']){
- const svg=fs.readFileSync(`assets/${name}.svg`,'utf8');assert.equal((svg.match(/stroke-opacity=".26"/g)||[]).length,5);assert.ok(svg.includes('<title id="title">'));
+ const svg=fs.readFileSync(`assets/${name}.svg`,'utf8');assert.ok(svg.includes('<title id="title">'));
+ assert.deepEqual([...svg.matchAll(/data-field="([^"]+)"/g)].map(m=>m[1]),
+   ['rare-earths','hydrometallurgy','nanomaterials','industrial-waste','chemical-analysis']);
 }
 assert.ok(fs.readFileSync('index.html','utf8').includes('data-hero-mobile'));
 console.log('PASS: bilingual rendering, 25 cards/language, names, employment, local photos, four five-direction SVGs.');

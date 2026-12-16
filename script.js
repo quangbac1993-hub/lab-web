@@ -179,9 +179,9 @@ function applyLanguage(lang) {
   if (brand) brand.setAttribute('aria-label', lang === 'vi' ? 'Trang chủ Phòng Vật liệu vô cơ' : 'Inorganic Materials Laboratory home');
   const heroArt = document.querySelector('.hero-art');
   if (heroArt) {
-    heroArt.src = lang === 'vi' ? 'assets/research-fields.svg?v=3' : 'assets/research-fields-en.svg?v=3';
-    document.querySelector('[data-hero-mobile]').srcset = lang === 'vi' ? 'assets/research-fields-mobile.svg?v=3' : 'assets/research-fields-en-mobile.svg?v=3';
-    heroArt.alt = lang === 'vi' ? 'Sơ đồ năm hướng nghiên cứu của Phòng Vật liệu vô cơ' : 'Five research directions of the Inorganic Materials Laboratory';
+    heroArt.src = lang === 'vi' ? 'assets/research-fields.svg?v=4' : 'assets/research-fields-en.svg?v=4';
+    document.querySelector('[data-hero-mobile]').srcset = lang === 'vi' ? 'assets/research-fields-mobile.svg?v=4' : 'assets/research-fields-en-mobile.svg?v=4';
+    heroArt.alt = lang === 'vi' ? 'Minh họa chiết tách đất hiếm, thủy luyện, vật liệu nano, xử lý chất thải công nghiệp và phân tích hóa học' : 'Illustrations of rare-earth extraction, hydrometallurgy, nanomaterials, industrial waste treatment and chemical analysis';
   }
   const pageTitles = { home: data.nav.home, research: data.nav.research, people: data.nav.people, publications: data.nav.publications, activities: data.nav.activities, contact: data.nav.contact, 'research-detail': data.research.title };
   document.title = `${pageTitles[document.body.dataset.page] || data.common.labName} | ${data.common.labName}`;

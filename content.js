@@ -36,7 +36,7 @@ const siteContent = {
       patentLabel: 'Kết quả nghiên cứu', patentTitle: 'Chế biến khoáng vật xenotime', patentRef: 'Bằng độc quyền sáng chế Việt Nam số 44433 · 2025', patentLink: 'Xem hướng nghiên cứu đất hiếm',
       thesisLabel: 'Một nghiên cứu về xử lý môi trường', thesisTitle: 'Biến tính quặng laterit', thesisText: 'Luận án của Đào Hồng Đức khảo sát hai oxit đất hiếm để xử lý asen và photphat.', thesisLink: 'Xem hồ sơ và ảnh bảo vệ',
       archiveAlt: 'Ảnh tập thể trước phông hội nghị hóa vô cơ tại Nha Trang.', archiveCaption: 'Hội nghị Hóa vô cơ – Đất hiếm – Phân tích lần X · Nha Trang, 11–12/07/2024.', archiveLink: 'Xem hoạt động tại Nha Trang',
-      alumniLink: 'Đến mục Người học đã tốt nghiệp', papers: 'Bài báo', patents: 'Sở hữu trí tuệ'
+      alumniLink: 'Đến mục Học viên đã tốt nghiệp', papers: 'Bài báo', patents: 'Sở hữu trí tuệ'
     },
     research: {
       title: 'Hướng nghiên cứu',
@@ -46,7 +46,7 @@ const siteContent = {
     people: {
       title: 'Nhân sự',
       lead: 'Nhân sự của Phòng thực hiện nghiên cứu thực nghiệm về hóa học vô cơ, công nghệ vật liệu và môi trường.',
-      intro: 'Gặp gỡ đội ngũ nghiên cứu, cộng tác viên và người học của Phòng. Mục Người học đã tốt nghiệp giới thiệu các luận án và người hướng dẫn.'
+      intro: 'Gặp gỡ đội ngũ nghiên cứu, cộng tác viên và người học của Phòng. Xem đề tài và người hướng dẫn của học viên đã tốt nghiệp theo từng năm.'
     },
     publications: {
       title: 'Công bố khoa học',
@@ -205,6 +205,14 @@ const siteContent = {
             "focus": "",
             "photo": "../assets/ha-thi-hang-thuc.jpg",
             "links": []
+          },
+          {
+            "name": "ThS. Phùng Đình Tá",
+            "role": "Cán bộ hợp đồng",
+            "employment": "Hợp đồng",
+            "focus": "",
+            "photo": "../assets/phung-dinh-ta.jpg",
+            "links": []
           }
         ]
       },
@@ -301,6 +309,18 @@ const siteContent = {
             "photo": "../assets/nguyen-tran-dinh.jpg"
           },
           {
+            "name": "Hà Phương Long",
+            "role": "Nghiên cứu sinh",
+            "affiliation": "Khoa Hóa học, Đại học Công nghiệp Hà Nội",
+            "photo": "../assets/ha-phuong-long.jpg"
+          },
+          {
+            "name": "Lê Bảo Hưng",
+            "role": "Nghiên cứu sinh",
+            "affiliation": "Trung tâm Nhiệt đới Việt - Nga",
+            "photo": "../assets/le-bao-hung.jpg"
+          },
+          {
             "name": "Lê Minh Anh",
             "role": "Học viên thạc sĩ",
             "photo": "../assets/le-minh-anh.jpg"
@@ -309,23 +329,21 @@ const siteContent = {
             "name": "Đinh Thị Thu Hoài",
             "role": "Học viên thạc sĩ",
             "photo": "../assets/dinh-thi-thu-hoai.jpg"
-          },
-          {
-            "name": "Học viên và sinh viên",
-            "role": "Học viên, sinh viên",
-            "focus": "Tham gia nghiên cứu đất hiếm, thủy luyện, vật liệu nano môi trường và xử lý chất thải.",
-            "photo": "",
-            "links": []
           }
         ]
       },
       {
-        "id": "alumni", "section": "Người học đã tốt nghiệp",
+        "id": "alumni", "section": "Học viên đã tốt nghiệp",
         "members": [{
           "name": "TS. Đào Hồng Đức", "role": "Kỹ thuật môi trường",
           "photo": "../assets/dao-hong-duc-bao-ve-2020.jpg",
           "focus": "Nghiên cứu biến tính quặng laterit bằng La2O3 và CeO2 để xử lý asen và photphat.",
           "defense": {"date": "2020-05-28", "school": "Học viện Khoa học và Công nghệ", "code": "9 52 03 20", "supervisors": "PGS.TS. Đỗ Quang Trung và PGS.TS. Đào Ngọc Nhiệm", "alt": "Đào Hồng Đức trình bày trước bảng thông tin buổi bảo vệ luận án tiến sĩ tại Học viện Khoa học và Công nghệ."}
+        }, {
+          "name": "TS. Vũ Đình Phương", "graduationYear": 2018,
+          "photo": "../assets/vu-dinh-phuong.jpg",
+          "alt": "Vũ Đình Phương đứng giữa hai bảng kính có dán giấy ghi chú nhiều màu.",
+          "thesisTitle": "Tổng hợp, đặc trưng và nghiên cứu hoạt tính quang xúc tác của vật liệu nano BiTaO4 để phân hủy các chất hữu cơ độc hại"
         }]
       },
       {
@@ -578,7 +596,7 @@ const siteContent = {
       alumniLink: 'Go to alumni', papers: 'Journal articles', patents: 'Intellectual property'
     },
     research: { title: 'Research', lead: 'From materials synthesis to structure, properties, and applications.', intro: 'Our programs focus on rare-earth elements, hydrometallurgical recovery of valuable metals, nanomaterials for environmental treatment, industrial waste treatment, and chemical pollution assessment.' },
-    people: { title: 'People', lead: 'The people behind the lab’s work in inorganic chemistry, materials and the environment.', intro: 'Meet our researchers, collaborators and students. The alumni section records doctoral research and the people who supervised it.' },
+    people: { title: 'People', lead: 'The people behind the lab’s work in inorganic chemistry, materials and the environment.', intro: 'Meet our researchers, collaborators and students. Browse alumni research topics and supervisors by year.' },
     publications: { title: 'Publications', lead: 'Selected journal articles and patents from the laboratory.', intro: 'Browse journal articles by year or go directly to the laboratory’s patents.' },
     activities: { title: 'Activities', lead: 'News, seminars, collaborations, training, and academic activities of the lab.', intro: 'Activities are organized by year, with the most recent first.' },
     contact: { title: 'Contact', lead: 'Connect with us for research, training, and inorganic materials technology transfer.', intro: 'Send your project information, analysis request, or collaboration idea so the lab can respond with a suitable direction.', email: 'nhiemdn@ims.vast.ac.vn', address: '406B2, 18 Hoang Quoc Viet, Nghia Do, Ha Noi, Vietnam', mapsUrl: 'https://maps.app.goo.gl/9ETvBbCDyM5J5xkx8', mapsLabel: 'Open in Google Maps', head: { name: 'Assoc. Prof. Dr. Dao Ngoc Nhiem', title: 'Head of Laboratory · Senior Researcher (Grade I)', office: 'Room 406, Building B2', phone: '0915417696', email: 'nhiemdn@ims.vast.ac.vn', links: [ { label: 'ORCID', url: 'https://orcid.org/0000-0002-7769-3701' }, { label: 'ResearchGate', url: 'https://www.researchgate.net/profile/Ngoc-Dao-2' } ] }, hours: 'Monday - Friday, 08:00 - 17:00' },
@@ -718,6 +736,14 @@ const siteContent = {
             "focus": "",
             "photo": "../assets/ha-thi-hang-thuc.jpg",
             "links": []
+          },
+          {
+            "name": "MSc. Phung Dinh Ta",
+            "role": "Contract staff",
+            "employment": "Contract staff",
+            "focus": "",
+            "photo": "../assets/phung-dinh-ta.jpg",
+            "links": []
           }
         ]
       },
@@ -814,6 +840,18 @@ const siteContent = {
             "photo": "../assets/nguyen-tran-dinh.jpg"
           },
           {
+            "name": "Ha Phuong Long",
+            "role": "PhD Candidate",
+            "affiliation": "Faculty of Chemistry, Hanoi University of Industry",
+            "photo": "../assets/ha-phuong-long.jpg"
+          },
+          {
+            "name": "Le Bao Hung",
+            "role": "PhD Candidate",
+            "affiliation": "Vietnam–Russia Tropical Center",
+            "photo": "../assets/le-bao-hung.jpg"
+          },
+          {
             "name": "Le Minh Anh",
             "role": "Master’s student",
             "photo": "../assets/le-minh-anh.jpg"
@@ -822,13 +860,6 @@ const siteContent = {
             "name": "Dinh Thi Thu Hoai",
             "role": "Master’s student",
             "photo": "../assets/dinh-thi-thu-hoai.jpg"
-          },
-          {
-            "name": "Graduate Students",
-            "role": "Students",
-            "focus": "Research projects in rare earths, hydrometallurgy, environmental nanomaterials and waste treatment.",
-            "photo": "",
-            "links": []
           }
         ]
       },
@@ -839,6 +870,11 @@ const siteContent = {
           "photo": "../assets/dao-hong-duc-bao-ve-2020.jpg",
           "focus": "Modification of laterite ore with La2O3 and CeO2 for arsenic and phosphate removal.",
           "defense": {"date": "2020-05-28", "school": "Graduate University of Science and Technology", "code": "9 52 03 20", "supervisors": "Assoc. Prof. Dr. Do Quang Trung and Assoc. Prof. Dr. Dao Ngoc Nhiem", "alt": "Dao Hong Duc presenting at his doctoral defense at the Graduate University of Science and Technology."}
+        }, {
+          "name": "Dr. Vu Dinh Phuong", "graduationYear": 2018,
+          "photo": "../assets/vu-dinh-phuong.jpg",
+          "alt": "Vu Dinh Phuong standing between two glass boards covered with colorful sticky notes.",
+          "thesisTitle": "Synthesis, characterization and investigation of the photocatalytic activity of BiTaO4 nanomaterials for the degradation of toxic organic compounds"
         }]
       },
       {

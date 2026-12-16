@@ -14,6 +14,47 @@ const formatScientificText = (text = '') => String(text)
   .replace(CHEMICAL_FORMULAS, (formula) => formula.replace(/(\d+)/g, '<sub>$1</sub>'))
   .replace(CHEMICAL_IONS, '$1<sup>$2$3</sup>');
 
+const rotator = document.querySelector('[data-rotator]');
+let slideIndex = 0, slideTimer, paused = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
+function renderActivitiesPreview(items, lang) {
+  clearInterval(slideTimer);
+  const vi = lang === 'vi';
+  const slides = rotator.querySelector('.activity-slides');
+  const pause = rotator.querySelector('[data-pause]');
+  const previous = rotator.querySelector('[data-prev]');
+  const next = rotator.querySelector('[data-next]');
+  rotator.hidden = !items.length;
+  rotator.setAttribute('aria-label', vi ? 'Hoạt động nổi bật' : 'Featured activities');
+  rotator.querySelector('.activity-controls').hidden = items.length < 2;
+  if (!items.length) return;
+  previous.setAttribute('aria-label', vi ? 'Hoạt động trước' : 'Previous activity');
+  next.setAttribute('aria-label', vi ? 'Hoạt động tiếp theo' : 'Next activity');
+  slides.innerHTML = items.map(item => `<a href="#${item.slug}">
+    ${item.images?.length ? `<img src="${item.images[0]}" alt="">` : ''}
+    <time datetime="${item.date}">${item.date.slice(0, 4)}</time>
+    <strong>${item.title}</strong></a>`).join('');
+  function show(step) {
+    slideIndex = (slideIndex + step + items.length) % items.length;
+    Array.from(slides.children).forEach((link, i) => link.classList.toggle('current', i === slideIndex));
+    rotator.querySelector('[data-position]').textContent = `${slideIndex + 1} / ${items.length}`;
+  }
+  function playback() {
+    clearInterval(slideTimer);
+    pause.textContent = paused ? (vi ? 'Phát tiếp' : 'Play') : (vi ? 'Tạm dừng' : 'Pause');
+    slides.setAttribute('aria-live', paused ? 'polite' : 'off');
+    if (!paused && items.length > 1) slideTimer = setInterval(() => {
+      if (!document.hidden && !slides.matches(':hover, :focus-within')) show(1);
+    }, 6000);
+  }
+  previous.onclick = () => { show(-1); playback(); };
+  next.onclick = () => { show(1); playback(); };
+  pause.onclick = () => { paused = !paused; playback(); };
+  slides.onclick = () => document.getElementById(items[slideIndex].slug).querySelector('details').open = true;
+  show(0);
+  playback();
+}
+
 function renderList(container, key, lang) {
   const data = siteContent[lang];
   const items = data[key];
@@ -48,10 +89,16 @@ function renderList(container, key, lang) {
     container.className = 'people-sections';
     const renderPerson = (item) => {
       const person = Array.isArray(item) ? { name: item[0], role: item[1], focus: item[2] } : item;
-      if (person.defense) {
+      if (person.defense || person.thesisTitle) {
         const d = person.defense, vi = lang === 'vi';
-        const date = new Intl.DateTimeFormat(vi ? 'vi-VN' : 'en-GB', {day:'2-digit', month:vi ? '2-digit' : 'long', year:'numeric', timeZone:'UTC'}).format(new Date(d.date + 'T00:00:00Z'));
-        return `<article class="graduate-card"><figure class="archive-photo"><a href="${person.photo}" target="_blank" rel="noopener noreferrer"><img src="${person.photo}" width="1280" height="960" alt="${d.alt}"></a><figcaption>${vi ? 'Lễ bảo vệ luận án tiến sĩ' : 'Doctoral defense'} · <time datetime="${d.date}">${date}</time></figcaption></figure><div class="graduate-text"><p class="eyebrow">${vi ? 'Hồ sơ đào tạo tiến sĩ' : 'Doctoral research'}</p><h3>${person.name}</h3><dl><dt>${vi ? 'Chuyên ngành' : 'Field'}</dt><dd>${person.role} (${d.code})</dd><dt>${vi ? 'Cơ sở đào tạo' : 'Institution'}</dt><dd>${d.school}</dd><dt>${vi ? 'Người hướng dẫn' : 'Supervisors'}</dt><dd>${d.supervisors}</dd><dt>${vi ? 'Nội dung nghiên cứu' : 'Research topic'}</dt><dd>${formatScientificText(person.focus)}</dd></dl></div></article>`;
+        let caption = '', details = '';
+        if (d) {
+          const date = new Intl.DateTimeFormat(vi ? 'vi-VN' : 'en-GB', {day:'2-digit', month:vi ? '2-digit' : 'long', year:'numeric', timeZone:'UTC'}).format(new Date(d.date + 'T00:00:00Z'));
+          caption = `<figcaption>${vi ? 'Lễ bảo vệ luận án tiến sĩ' : 'Doctoral defense'} · <time datetime="${d.date}">${date}</time></figcaption>`;
+          details = `<dt>${vi ? 'Chuyên ngành' : 'Field'}</dt><dd>${person.role} (${d.code})</dd><dt>${vi ? 'Cơ sở đào tạo' : 'Institution'}</dt><dd>${d.school}</dd><dt>${vi ? 'Người hướng dẫn' : 'Supervisors'}</dt><dd>${d.supervisors}</dd>`;
+        }
+        const label = person.thesisTitle ? (vi ? 'Tên đề tài luận án' : 'Dissertation title') : (vi ? 'Nội dung nghiên cứu' : 'Research topic');
+        return `<article class="graduate-card"><figure class="archive-photo"><a href="${person.photo}" target="_blank" rel="noopener noreferrer"><img src="${person.photo}" width="1280" height="960" alt="${person.alt || d?.alt || person.name}"></a>${caption}</figure><div class="graduate-text"><p class="eyebrow">${vi ? 'Hồ sơ đào tạo tiến sĩ' : 'Doctoral research'}</p><h4>${person.name}</h4><dl>${details}<dt>${label}</dt><dd>${formatScientificText(person.thesisTitle || person.focus)}</dd></dl></div></article>`;
       }
       const initials = person.name.trim().split(/\s+/).slice(-2).map((part) => part[0]).join('');
       const links = (person.links || []).map((link) => `<a href="${link.url}" target="_blank" rel="noreferrer">${link.label}</a>`).join('');
@@ -60,7 +107,21 @@ function renderList(container, key, lang) {
     };
     container.innerHTML = items.map((group) => {
       if (!group.members) return renderPerson(group);
-      return `<section class="people-section reveal"${group.id ? ` id="${group.id}"` : ''}><h2 class="people-section-heading"><span>${group.section}</span></h2><div class="people-grid page-grid">${group.members.map(renderPerson).join('')}</div></section>`;
+      let cards;
+      if (group.id === 'alumni') {
+        const byYear = new Map();
+        for (const member of group.members) {
+          const year = String(member.graduationYear || member.defense.date.slice(0, 4));
+          if (!byYear.has(year)) byYear.set(year, []);
+          byYear.get(year).push(renderPerson(member));
+        }
+        cards = [...byYear.keys()].sort().reverse().map(year =>
+          `<h3 class="alumni-year">${year}</h3>${byYear.get(year).join('')}`
+        ).join('');
+      } else {
+        cards = group.members.map(renderPerson).join('');
+      }
+      return `<section class="people-section${group.id === 'alumni' ? '' : ' reveal'}"${group.id ? ` id="${group.id}"` : ''}><h2 class="people-section-heading"><span>${group.section}</span></h2><div class="people-grid page-grid">${cards}</div></section>`;
     }).join('');
   }
 
@@ -92,6 +153,7 @@ function renderList(container, key, lang) {
     container.className = 'activity-years';
     const dated = items.filter(item => /^\d{4}-\d{2}-\d{2}$/.test(item.date)).slice().sort((a, b) => b.date.localeCompare(a.date));
     const years = [...new Set(dated.map(item => item.date.slice(0, 4)))];
+    if (rotator) renderActivitiesPreview(dated, lang);
     container.innerHTML = years.map(year => `<section class="activity-year" aria-labelledby="year-${year}"><h2 id="year-${year}">${year}</h2>${dated.filter(item => item.date.startsWith(year)).map(item => `<article class="activity-story" id="${item.slug}"><div class="activity-meta"><span>${item.tag}</span><time datetime="${item.date}">${new Intl.DateTimeFormat(lang === 'vi' ? 'vi-VN' : 'en-GB', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(item.date + 'T00:00:00Z'))}</time></div><h3>${item.title}</h3><p class="activity-summary">${item.summary}</p><details><summary>${lang === 'vi' ? 'Đọc toàn bài' : 'Read full article'}</summary><div class="activity-body">${item.images && item.images.length ? `<div class="activity-gallery">${item.images.map((img, i) => `<a href="${img}" target="_blank" rel="noopener noreferrer" aria-label="${lang === 'vi' ? 'Mở ảnh đầy đủ' : 'Open full image'} ${i + 1}"><img src="${img}" alt="${item.title} — ${lang === 'vi' ? 'ảnh' : 'photo'} ${i + 1}" loading="lazy" decoding="async"></a>`).join('')}</div>` : ''}${item.paragraphs.map(p => `<p>${p}</p>`).join('')}${item.source ? `<p class="source-note"><a href="${item.source}" target="_blank" rel="noopener noreferrer">${lang === 'vi' ? 'Nguồn tham khảo' : 'Reference source'}</a></p>` : ''}</div></details></article>`).join('')}</section>`).join('');
   }
   if (key === 'contact') {

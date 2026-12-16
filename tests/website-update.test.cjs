@@ -4,12 +4,15 @@ const context=vm.createContext({document:{querySelector:()=>null,body:{dataset:{
 vm.runInContext(source+'\n'+fs.readFileSync('script.js','utf8').split('const setHeaderState')[0],context);
 for(const lang of ['vi','en']){
  const groups=vm.runInContext(`siteContent.${lang}.peopleList`,context),people=groups.flatMap(g=>g.members);
- assert.equal(people.length,22);assert.equal(new Set(people.map(p=>p.name)).size,22);
+ assert.equal(people.length,25);assert.equal(new Set(people.map(p=>p.name)).size,25);
  const students=groups.find(g=>g.section===(lang==='vi'?'Học viên và sinh viên':'Students'));
  const studentCards=lang==='vi'
    ? [['Lê Minh Anh','Học viên thạc sĩ','le-minh-anh'],['Nguyễn Trần Dinh','Nghiên cứu sinh','nguyen-tran-dinh'],['Đinh Thị Thu Hoài','Học viên thạc sĩ','dinh-thi-thu-hoai']]
    : [['Le Minh Anh','Master’s student','le-minh-anh'],['Nguyen Tran Dinh','PhD Candidate','nguyen-tran-dinh'],['Dinh Thi Thu Hoai','Master’s student','dinh-thi-thu-hoai']];
- const graduate=groups.find(g=>g.id==='alumni');assert.ok(graduate);assert.equal(graduate.members.length,1);
+ studentCards.push(lang==='vi' ? ['Hà Phương Long','Nghiên cứu sinh','ha-phuong-long'] : ['Ha Phuong Long','PhD Candidate','ha-phuong-long']);
+ studentCards.push(lang==='vi' ? ['Lê Bảo Hưng','Nghiên cứu sinh','le-bao-hung'] : ['Le Bao Hung','PhD Candidate','le-bao-hung']);
+ assert.equal(students.members.length,studentCards.length);
+ const graduate=groups.find(g=>g.id==='alumni');assert.ok(graduate);assert.equal(graduate.members.length,2);
  const duc=graduate.members[0];assert.equal(duc.name,lang==='vi'?'TS. Đào Hồng Đức':'Dr. Dao Hong Duc');assert.equal(duc.defense.date,'2020-05-28');assert.equal(duc.defense.code,'9 52 03 20');
  assert.ok(duc.defense.supervisors.includes(lang==='vi'?'Đỗ Quang Trung':'Do Quang Trung') && duc.defense.supervisors.includes(lang==='vi'?'Đào Ngọc Nhiệm':'Dao Ngoc Nhiem'));
  const names=lang==='vi'?['NCS. Nguyễn Trần Dũng','ThS. Đỗ Nguyễn Huy Tuấn','ThS. Hà Thị Hằng Thục']:['PhD Candidate Nguyen Tran Dung','MSc. Do Nguyen Huy Tuan','MSc. Ha Thi Hang Thuc'];
@@ -29,17 +32,41 @@ for(const lang of ['vi','en']){
    const person=students.members.find(p=>p.name===name);assert.equal(person?.role,role);assert.equal(person.photo,`../assets/${slug}.jpg`);
    assert.ok(container.innerHTML.includes(`<img class="avatar-photo" src="${person.photo}" alt="${name}" /><h3>${name}</h3><p class="person-role">${role}</p>`));
  }
- assert.equal((container.innerHTML.match(/<article /g)||[]).length,22);
+ const hungAffiliation=lang==='vi'?'Trung tâm Nhiệt đới Việt - Nga':'Vietnam–Russia Tropical Center';
+ assert.equal(students.members.find(p=>p.photo==='../assets/le-bao-hung.jpg')?.affiliation,hungAffiliation);
+ assert.equal(container.innerHTML.split(`<p class="person-affiliation">${hungAffiliation}</p>`).length,2);
+ const affiliation=lang==='vi'?'Khoa Hóa học, Đại học Công nghiệp Hà Nội':'Faculty of Chemistry, Hanoi University of Industry';
+ assert.equal(container.innerHTML.split(`<p class="person-affiliation">${affiliation}</p>`).length,2);
+ assert.equal(graduate.section,lang==='vi'?'Học viên đã tốt nghiệp':'Alumni');
+ assert.ok(container.innerHTML.includes('<h3 class="alumni-year">2020</h3><article class="graduate-card">'));
+ const phuong=graduate.members.find(p=>p.graduationYear===2018);
+ assert.equal(phuong.name,lang==='vi'?'TS. Vũ Đình Phương':'Dr. Vu Dinh Phuong');
+ assert.equal(phuong.photo,'../assets/vu-dinh-phuong.jpg');
+ const card=container.innerHTML.split('<h3 class="alumni-year">2018</h3>')[1].split('</article>')[0];
+ assert.ok(card.includes(`<h4>${phuong.name}</h4>`) && card.includes(`src="${phuong.photo}"`) && card.includes(`alt="${phuong.alt}"`));
+ assert.ok(card.includes(phuong.thesisTitle.replace('BiTaO4','BiTaO<sub>4</sub>')));
+ assert.ok(!card.includes('<figcaption>') && !card.includes('<time') && !card.includes(duc.defense.school));
+ assert.equal((container.innerHTML.match(/<article /g)||[]).length,25);
  assert.ok(container.innerHTML.includes('id="alumni"') && container.innerHTML.includes('datetime="2020-05-28"'));
  assert.ok(container.innerHTML.includes(`href="${duc.photo}"`) && container.innerHTML.includes(`src="${duc.photo}"`) && container.innerHTML.includes(duc.defense.alt));
  assert.ok(container.innerHTML.includes('La<sub>2</sub>O<sub>3</sub>') && container.innerHTML.includes('CeO<sub>2</sub>'));
- assert.equal((container.innerHTML.match(/employment-badge/g)||[]).length,3);
+ const taName=lang==='vi'?'ThS. Phùng Đình Tá':'MSc. Phung Dinh Ta';
+ const ta=groups[1].members.find(p=>p.name===taName);
+ assert.equal(ta?.role,lang==='vi'?'Cán bộ hợp đồng':'Contract staff');
+ assert.equal(ta.employment,lang==='vi'?'Hợp đồng':'Contract staff');
+ assert.ok(container.innerHTML.includes(`<img class="avatar-photo" src="../assets/phung-dinh-ta.jpg" alt="${taName}" /><h3>${taName}</h3><p class="person-role">${ta.role}</p><span class="employment-badge">${ta.employment}</span>`));
+ assert.equal((container.innerHTML.match(/employment-badge/g)||[]).length,4);
  assert.ok(!container.innerHTML.includes('undefined'));assert.ok(!container.innerHTML.includes('<p></p>'));
  assert.ok(!container.innerHTML.includes('will be updated'));
+ // Exercise multiple cohorts without modifying the published roster.
+ graduate.members.push({...duc,graduationYear:2024},{...duc,graduationYear:2024});
+ vm.runInContext(`renderList(container,'peopleList','${lang}')`,context);
+ assert.deepEqual([...container.innerHTML.matchAll(/class="alumni-year">(\d+)|class="graduate-card"/g)].map(m=>m[1]||'card'),['2024','card','card','2020','card','2018','card']);
+ graduate.members.splice(2);
  for(const p of people){if(p.photo)assert.ok(fs.existsSync('pages/'+p.photo),p.photo);}
 }
 for(const name of ['research-fields','research-fields-en','research-fields-mobile','research-fields-en-mobile']){
  const svg=fs.readFileSync(`assets/${name}.svg`,'utf8');assert.equal((svg.match(/stroke-opacity=".26"/g)||[]).length,5);assert.ok(svg.includes('<title id="title">'));
 }
 assert.ok(fs.readFileSync('index.html','utf8').includes('data-hero-mobile'));
-console.log('PASS: bilingual rendering, 22 cards/language, names, employment, local photos, four five-direction SVGs.');
+console.log('PASS: bilingual rendering, 25 cards/language, names, employment, local photos, four five-direction SVGs.');
